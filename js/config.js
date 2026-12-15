@@ -6,5 +6,5 @@
 // =====================================================================
 window.VOR_CONFIG = {
   SUPABASE_URL: 'https://TU-PROYECTO.supabase.co',
-  SUPABASE_ANON_KEY: 'PEGA_AQUI_TU_CLAVE_ANON',
+  SUPABASE_ANON_KEY: 'sb_publishable_L7iteNonCTif6ddYcQh0dw_P3Onhshn',
 };
