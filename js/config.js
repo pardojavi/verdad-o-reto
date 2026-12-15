@@ -5,6 +5,6 @@
 //  ¡NUNCA pongas aquí la clave "service_role" o "secret"!
 // =====================================================================
 window.VOR_CONFIG = {
-  SUPABASE_URL: 'https://TU-PROYECTO.supabase.co',
+  SUPABASE_URL: 'https://rrqfghzkgsccqwkipvxj.supabase.co',
   SUPABASE_ANON_KEY: 'sb_publishable_L7iteNonCTif6ddYcQh0dw_P3Onhshn',
 };
