@@ -1,0 +1,9 @@
+{
+  "name": "¿Verdad o Reto? 2.0",
+  "short_name": "Verdad o Reto",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#1a1033",
+  "theme_color": "#1a1033",
+  "icons": [{ "src": "img/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }]
+}

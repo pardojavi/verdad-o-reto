@@ -1,0 +1,287 @@
+// =====================================================================
+//  BANCO DE CARTAS
+//  Formato: [dificultad (1 fácil, 2 medio, 3 épico), 'texto']
+//  {jugador} se sustituye por el nombre de otra persona al azar.
+//  Para añadir cartas, añade líneas AL FINAL de la lista que toque
+//  (así no cambian los identificadores de las que ya existen).
+//  Normas: nada peligroso, nada de comida rara, nada de contacto
+//  romántico, sin humillar, sin grabar/publicar y sin escribir a nadie
+//  de fuera del grupo.
+// =====================================================================
+
+export const CATEGORIES = {
+  salseo:    { emoji: '🗣️', name: 'Salseo adolescente', desc: 'Preguntas de verdad sobre amigos, clase e insti', kind: 'verdad' },
+  retos:     { emoji: '😂', name: 'Retos graciosos',    desc: 'Retos para hacer con el grupo, sin riesgos',       kind: 'reto' },
+  probable:  { emoji: '👉', name: '¿Quién es más probable…?', desc: 'Señala a alguien del grupo y explica por qué', kind: 'verdad' },
+  prefieres: { emoji: '🤔', name: '¿Qué prefieres?',    desc: 'Dilemas absurdos: elige y defiéndelo',             kind: 'verdad' },
+  actua:     { emoji: '🎭', name: 'Actúa y adivina',    desc: 'Mímica, imitaciones y voces',                      kind: 'reto' },
+  redes:     { emoji: '📱', name: 'Modo redes',         desc: 'Trends, influencers y directos… sin grabar nada',  kind: 'reto' },
+  memes:     { emoji: '🧠', name: 'Memes y cultura pop', desc: 'Series, juegos, música y memes',                  kind: 'ambos' },
+};
+
+const RAW = {
+  salseo: { verdad: [
+    [1, '¿Cuál es la excusa más mala que has puesto para no hacer los deberes?'],
+    [1, '¿Qué profe te cae mejor y por qué? (sin poner verde a los demás)'],
+    [1, '¿Cuál ha sido tu momento más vergonzoso en el insti?'],
+    [1, '¿Qué app abres lo primero al despertarte?'],
+    [1, '¿Has fingido alguna vez estar malo/a para no ir a clase? ¿Coló?'],
+    [1, '¿Cuál es el mote más raro que te han puesto?'],
+    [1, '¿Qué es lo más raro que llevas ahora mismo en la mochila?'],
+    [1, '¿Qué canción escuchas en bucle aunque te dé vergüenza admitirlo?'],
+    [1, '¿Quién de este grupo te cayó peor al principio y ahora te cae genial?'],
+    [1, '¿Te has quedado dormido/a alguna vez en clase? Cuéntalo.'],
+    [1, '¿Cuál es la asignatura que más odias y la que más te gusta (aunque no lo digas)?'],
+    [2, '¿Cuál es el cotilleo más fuerte que ha pasado en tu clase este año? (sin nombres)'],
+    [2, '¿Has dejado a alguien en visto a propósito? ¿Por qué?'],
+    [2, '¿Qué es lo último que has buscado en internet? Dilo o enséñalo.'],
+    [2, '¿Qué es lo más absurdo por lo que te han castigado?'],
+    [2, '¿Alguna vez te has inventado algo para quedar bien en un grupo?'],
+    [2, '¿Qué opinión impopular tienes que te daría miedo decir en clase?'],
+    [2, 'Si pudieras cambiar una norma del insti, ¿cuál sería y por qué?'],
+    [2, '¿Cuál es el grupo de WhatsApp más caótico en el que estás y qué pasa ahí?'],
+    [2, '¿Has stalkeado alguna vez un perfil hasta llegar a fotos de hace años?'],
+    [2, '¿A quién de este grupo le contarías un secreto antes que a nadie? ¿Por qué?'],
+    [2, '¿Qué es lo más ridículo que has hecho para intentar quedar bien con alguien?'],
+    [2, '¿Cuál ha sido la pelea más absurda que has tenido con un amigo o amiga?'],
+    [3, '¿Te ha gustado alguna vez alguien de clase? (sin decir quién) ¿Se te notaba?'],
+    [3, 'Enseña la última foto de tu galería (o describe qué es si no quieres enseñarla).'],
+    [3, '¿Qué has hecho alguna vez que tus padres todavía no saben? (algo gracioso)'],
+    [3, 'Lee en voz alta el último mensaje que has enviado (puedes tapar nombres).'],
+    [3, '¿Cuál es tu mayor red flag como amigo/a?'],
+    [3, 'Di algo que te encante de cada persona del grupo.'],
+    [3, '¿Qué es lo más vergonzoso que tienes en tu historial de YouTube o TikTok?'],
+    [3, '¿Cuál ha sido tu momento más "tierra trágame" delante de alguien que te gustaba?'],
+    [3, '¿Qué cosa de ti crees que el grupo no sabe y debería saber?'],
+    [3, '¿Cuál es la conversación más cringe que has tenido por chat? Puntúala del 1 al 10.'],
+  ]},
+
+  retos: { reto: [
+    [1, 'Narra como un locutor de fútbol lo que hace cada persona del grupo durante 30 segundos.'],
+    [1, 'Hasta tu próximo turno, cada vez que alguien diga tu nombre tienes que hacer una pose de superhéroe.'],
+    [1, 'Inventa un saludo secreto con {jugador} y enseñádselo al grupo.'],
+    [1, 'Di el abecedario lo más rápido que puedas mientras el grupo intenta hacerte reír.'],
+    [1, 'Haz 10 sentadillas mientras cantas el cumpleaños feliz.'],
+    [1, 'Habla con acento de otro país hasta tu próximo turno.'],
+    [1, 'Quédate como una estatua 1 minuto: el grupo puede intentar hacerte reír sin tocarte.'],
+    [1, 'Imita con la voz el tono de llamada o de notificación de tu móvil.'],
+    [1, 'Di el nombre de todas las personas del grupo al revés (letra por letra).'],
+    [1, 'Pon cara de concentración máxima e intenta tocarte la nariz con la lengua durante 10 segundos.'],
+    [2, 'Haz un anuncio de teletienda de 30 segundos para un objeto que tengas cerca.'],
+    [2, 'Durante el próximo turno solo puedes comunicarte cantando.'],
+    [2, 'Explica cómo hacer un sándwich como si fuera la misión más peligrosa de la historia.'],
+    [2, 'Haz un desfile de modelos por la habitación con la música que elija el grupo.'],
+    [2, 'Construye una torre con 5 objetos de la habitación en menos de 1 minuto. Tiene que aguantar 5 segundos.'],
+    [2, 'Di 10 palabras que rimen con "patata" en 30 segundos.'],
+    [2, 'Inventa un nombre de grupo de música para este grupo y canta 4 versos de su primer hit.'],
+    [2, 'Haz un tutorial de peinado imaginario narrándolo como un influencer (sin tocar a nadie).'],
+    [2, 'El grupo elige un objeto: véndelo como si fuera el móvil más caro del mundo.'],
+    [2, 'Durante 2 turnos eres el mayordomo o la mayordoma del grupo: antes de hablar di "Con su permiso".'],
+    [2, 'Haz una entrevista de 1 minuto a {jugador} como si fuera una persona muy famosa.'],
+    [2, 'Intenta hacer reír a {jugador} en 30 segundos sin tocarle.'],
+    [3, 'Da un discurso de 1 minuto como si hubieras ganado un Óscar, dando las gracias a cada persona del grupo.'],
+    [3, 'Baila sin música durante 30 segundos con toda la intensidad del mundo.'],
+    [3, 'Improvisa un rap de 4 versos sobre {jugador} (con buen rollo).'],
+    [3, 'Cuenta un chiste malísimo sin reírte. Si te ríes, cuenta otro.'],
+    [3, 'Haz de profe durante 1 minuto y explica un tema inventado: "Historia del calcetín perdido".'],
+    [3, 'Cruza la habitación a cámara lenta durante 30 segundos, con efectos de sonido incluidos.'],
+    [3, 'Habla 30 segundos sobre tu día sin decir "eh", "o sea" ni "en plan".'],
+    [3, 'Inventa una coreografía de 15 segundos y el grupo tiene que copiarla contigo.'],
+    [3, 'Pon voz de GPS y guía a {jugador} por la habitación hasta un objeto que elija el grupo.'],
+    [3, 'Cambia una prenda (gorra, sudadera, chaqueta…) con {jugador} hasta el final de la ronda, si le parece bien.'],
+  ]},
+
+  probable: { verdad: [
+    [1, '¿Quién de aquí es más probable que se haga famoso/a en internet?'],
+    [1, '¿Quién de aquí es más probable que llegue tarde a su propia boda?'],
+    [1, '¿Quién de aquí es más probable que se pierda en un centro comercial?'],
+    [1, '¿Quién de aquí es más probable que sobreviva a un apocalipsis zombi?'],
+    [1, '¿Quién de aquí es más probable que se ría en el momento más serio?'],
+    [1, '¿Quién de aquí es más probable que se quede dormido/a en el cine?'],
+    [1, '¿Quién de aquí es más probable que adopte 10 gatos?'],
+    [1, '¿Quién de aquí es más probable que gane un concurso de la tele?'],
+    [1, '¿Quién de aquí es más probable que llegue a presidir el Gobierno?'],
+    [1, '¿Quién de aquí es más probable que se ponga a hablar con un perro por la calle?'],
+    [2, '¿Quién de aquí es más probable que se olvide de que hoy tiene examen?'],
+    [2, '¿Quién de aquí es más probable que mande un audio de 5 minutos?'],
+    [2, '¿Quién de aquí es más probable que se invente una excusa épica para no ir a una quedada?'],
+    [2, '¿Quién de aquí es más probable que se haga viral por accidente?'],
+    [2, '¿Quién de aquí es más probable que le hable a sus plantas?'],
+    [2, '¿Quién de aquí es más probable que se lleve una bronca por reírse en clase?'],
+    [2, '¿Quién de aquí es más probable que sea millonario/a antes de los 30?'],
+    [2, '¿Quién de aquí es más probable que deje un mensaje en visto durante días?'],
+    [2, '¿Quién de aquí es más probable que se pase un videojuego entero en un fin de semana?'],
+    [2, '¿Quién de aquí es más probable que se apunte a un reality?'],
+    [3, '¿Quién de aquí es más probable que cuente un secreto sin querer?'],
+    [3, '¿Quién de aquí es más probable que haga una locura por una entrada de concierto?'],
+    [3, '¿Quién de aquí es más probable que acabe siendo profe en este insti?'],
+    [3, '¿Quién de aquí es más probable que tenga una conversación entera solo con stickers?'],
+    [3, '¿Quién de aquí es más probable que llore viendo una peli de dibujos?'],
+    [3, '¿Quién de aquí es más probable que tenga el historial de búsqueda más raro?'],
+    [3, '¿Quién de aquí es más probable que escriba a su crush y luego borre el mensaje?'],
+    [3, '¿Quién de aquí es más probable que monte un drama en un grupo de WhatsApp?'],
+    [3, '¿Quién de aquí es más probable que se enamore en el viaje de fin de curso?'],
+    [3, '¿Quién de aquí es más probable que se cuele en el backstage de un concierto?'],
+  ]},
+
+  prefieres: { verdad: [
+    [1, '¿Qué prefieres: hablar siempre rimando o cantar todo lo que dices?'],
+    [1, '¿Qué prefieres: poder volar o ser invisible?'],
+    [1, '¿Qué prefieres: vivir sin música o sin series?'],
+    [1, '¿Qué prefieres: un dragón pequeñito o un dinosaurio enano como mascota?'],
+    [1, '¿Qué prefieres: saber todos los idiomas o poder hablar con los animales?'],
+    [1, '¿Qué prefieres: que siempre sea verano o que siempre sea invierno?'],
+    [1, '¿Qué prefieres: comer solo pizza o solo hamburguesas durante un año?'],
+    [1, '¿Qué prefieres: teletransportarte o viajar en el tiempo?'],
+    [1, '¿Qué prefieres: el pelo azul para siempre o las cejas verdes para siempre?'],
+    [1, '¿Qué prefieres: vivir en una casa en un árbol o en un submarino?'],
+    [2, '¿Qué prefieres: un mes sin wifi o un mes sin ver a tus amigos?'],
+    [2, '¿Qué prefieres: que tus padres lean el chat de clase o tu historial de búsqueda?'],
+    [2, '¿Qué prefieres: ser la persona más lista de clase o la más graciosa?'],
+    [2, '¿Qué prefieres: que tu móvil lea en voz alta tus mensajes o que publique tus fotos al azar?'],
+    [2, '¿Qué prefieres: poder pausar el tiempo o rebobinar 10 segundos?'],
+    [2, '¿Qué prefieres: saber las preguntas de todos los exámenes o aprobar justito sin estudiar nunca?'],
+    [2, '¿Qué prefieres: ser famoso/a y que te reconozcan siempre, o rico/a y que no te conozca nadie?'],
+    [2, '¿Qué prefieres: un botón de saltar anuncios en la vida real o un botón de deshacer?'],
+    [2, '¿Qué prefieres: volver a primaria o saltar directamente a los 25 años?'],
+    [2, '¿Qué prefieres: que suene música épica cada vez que entras en clase o risas enlatadas cada vez que hablas?'],
+    [3, '¿Qué prefieres: hacer un directo de 1 hora sin filtros o que tu clase escuche tus 10 últimos audios?'],
+    [3, '¿Qué prefieres: tener siempre la batería al 1% o tener siempre los datos lentísimos?'],
+    [3, '¿Qué prefieres: leer la mente de los demás o que nadie pueda mentirte?'],
+    [3, '¿Qué prefieres: que tu crush vea tus fotos de hace 5 años o tu historial de Spotify?'],
+    [3, '¿Qué prefieres: dar un discurso delante de todo el insti o cantar delante de tu clase?'],
+    [3, '¿Qué prefieres: no poder usar emojis nunca más o hablar solo con emojis?'],
+    [3, '¿Qué prefieres: perder todos tus seguidores o todas tus fotos?'],
+    [3, '¿Qué prefieres: conocer a tu ídolo y que sea borde, o no conocerle nunca?'],
+    [3, '¿Qué prefieres: ser protagonista de una serie o el villano o la villana más famosa?'],
+    [3, '¿Qué prefieres: un año sin móvil y 1000 € de premio, o seguir como estás?'],
+  ]},
+
+  actua: { reto: [
+    [1, 'Imita a un gato que acaba de descubrir un pepino.'],
+    [1, 'Haz la mímica de una película famosa: el grupo tiene 30 segundos para adivinarla.'],
+    [1, 'Imita a un dinosaurio intentando hacerse un selfie.'],
+    [1, 'Pon la voz de un personaje de dibujos animados y que el grupo adivine quién es.'],
+    [1, 'Actúa como un robot que se está quedando sin batería.'],
+    [1, 'Imita a una gallina que acaba de ganar la lotería.'],
+    [1, 'Haz la mímica de tu desayuno de hoy hasta que lo adivinen.'],
+    [1, 'Imita a alguien que pisa un Lego descalzo… a cámara lenta.'],
+    [1, 'Haz la mímica de un deporte y que el grupo lo adivine en 20 segundos.'],
+    [1, 'Actúa como un perro que ve a su dueño después de una semana.'],
+    [2, 'Narra durante 30 segundos lo que hace el grupo como si fuera un documental de animales.'],
+    [2, 'Haz de presentador/a del tiempo y anuncia el clima de esta habitación.'],
+    [2, 'Representa tú solo/a una escena de telenovela de 30 segundos con giro dramático final.'],
+    [2, 'Imita a un youtuber o streamer famoso (sin decir quién) y que el grupo lo adivine.'],
+    [2, 'Haz la mímica de una canción y que el grupo la adivine en 45 segundos.'],
+    [2, 'Actúa como un fantasma que quiere asustar pero es muy, muy tímido.'],
+    [2, 'Haz de guía turístico enseñando esta habitación como si fuera un museo famoso.'],
+    [2, 'Interpreta a un superhéroe con un superpoder completamente inútil (invéntatelo).'],
+    [2, 'Actúa durante 30 segundos como alguien que intenta abrir un bote de pepinillos imposible.'],
+    [2, 'Haz de reportero/a en directo informando de algo que acaba de pasar en el grupo.'],
+    [3, 'Representa con {jugador} una escena de película de acción a cámara lenta.'],
+    [3, 'Haz un monólogo de 45 segundos sobre lo duro que es ser un calcetín.'],
+    [3, 'Interpreta un anuncio de perfume superdramático con un objeto cualquiera.'],
+    [3, 'Actúa como si tuvieras 90 años y estuvieras usando TikTok por primera vez.'],
+    [3, 'Entrevístate a ti mismo/a: tú del presente preguntas y tú del futuro respondes.'],
+    [3, 'Escena de culebrón con {jugador}: os acabáis de enterar de que sois gemelos separados al nacer.'],
+    [3, 'Lee la lista de la compra (inventada) interpretando tres emociones que elija el grupo.'],
+    [3, 'Narra como comentarista de e-sports una partida de piedra, papel o tijera entre dos personas del grupo (que jueguen de verdad).'],
+    [3, 'Imita durante 30 segundos a un personaje famoso que elija el grupo.'],
+    [3, 'Haz de jurado de talent show y valora el "talento" de cada persona del grupo.'],
+  ]},
+
+  redes: { reto: [
+    [1, 'Pon tu mejor cara de miniatura de YouTube y aguántala 10 segundos.'],
+    [1, 'Explica la última tendencia de TikTok que hayas visto como si se la contaras a tu abuela.'],
+    [1, 'Haz un unboxing superdramático de un objeto cualquiera de la habitación.'],
+    [1, 'Haz un "Get ready with me" de 30 segundos (sin grabar, claro).'],
+    [1, 'Inventa un hashtag para este grupo y explica por qué.'],
+    [1, 'Baila una tendencia viral que conozcas o invéntate una de 10 segundos.'],
+    [1, 'Describe la última foto de tu galería como si fuera el post de un influencer.'],
+    [1, 'Haz de asistente de IA y responde con voz de robot las preguntas del grupo durante 30 segundos.'],
+    [1, 'Enseña tu emoji más usado y explica qué dice de ti.'],
+    [1, 'Interpreta un "POV" que diga el grupo (ej.: "POV: eres el último en salir de clase y la puerta no abre").'],
+    [2, 'Cuenta un storytime de 1 minuto sobre algo que te pasó, con el suspense de un youtuber.'],
+    [2, 'Inventa un challenge viral nuevo (y nada peligroso) y que el grupo lo haga contigo.'],
+    [2, 'Haz una reseña de 5 estrellas de {jugador} como si fuera un producto.'],
+    [2, 'Haz un ASMR de 20 segundos con un objeto de la habitación.'],
+    [2, 'Presenta tu rutina de mañana de influencer, exageradísima, en 45 segundos.'],
+    [2, 'Haz un "reaction" en directo a algo que te cuente el grupo.'],
+    [2, 'Inventa un baile con un nombre ridículo y enséñaselo al grupo.'],
+    [2, 'Lee los títulos de tus 3 últimos vídeos vistos con voz de tráiler de película.'],
+    [2, 'Haz un "día en mi vida" de 30 segundos como si fueras la mascota de la casa.'],
+    [2, 'Crea un eslogan para tu propio canal y dibuja su logo en el aire.'],
+    [3, 'Haz un directo imaginario de 1 minuto: saluda a los "seguidores" y responde a los comentarios que te grite el grupo.'],
+    [3, 'Haz una tier list en voz alta de 5 comidas que elija el grupo, defendiendo cada puesto.'],
+    [3, 'Haz un tutorial de 45 segundos de algo que no sabes hacer, con total seguridad.'],
+    [3, 'Haz un vídeo de disculpas de influencer, muy dramático, por haberte comido la última galleta.'],
+    [3, 'Canta el estribillo de una canción de moda cambiando la letra por cosas del grupo.'],
+    [3, 'Baila la tendencia más viral que conozcas junto con {jugador}.'],
+    [3, 'Haz un pódcast de 1 minuto con {jugador} sobre un tema absurdo que decida el grupo.'],
+    [3, 'Haz un "outfit check" exagerado de lo que llevas puesto con voz de desfile.'],
+    [3, 'Recrea en directo tu foto de perfil hasta que el grupo diga que se parece.'],
+    [3, 'Rueda de prensa: el grupo te hace 3 preguntas rápidas y respondes como una celebrity.'],
+  ]},
+
+  memes: {
+    verdad: [
+      [1, '¿Cuál es tu meme favorito de todos los tiempos? Explícalo.'],
+      [1, '¿Qué serie o anime recomendarías a todo el grupo y por qué?'],
+      [1, '¿A qué videojuego jugarías 24 horas seguidas?'],
+      [1, 'Si fueras un emoji, ¿cuál serías?'],
+      [1, '¿Android o iPhone? Defiéndelo en 20 segundos.'],
+      [2, 'Di 3 youtubers, streamers o tiktokers en 10 segundos.'],
+      [2, '¿Qué canción sería la banda sonora de tu vida?'],
+      [2, '¿Qué palabra o expresión de moda usas más? ¿Y cuál odias?'],
+      [2, '¿Qué personaje de ficción sería tu mejor amigo/a?'],
+      [2, '¿Qué app borrarías del mundo si pudieras?'],
+      [2, '¿Qué personaje de videojuego te representa mejor?'],
+      [3, 'Di 5 memes en 15 segundos.'],
+      [3, '¿Qué famoso/a o creador/a te cae fatal aunque a todo el mundo le guste?'],
+      [3, 'Si tu vida fuera una serie, ¿cómo se llamaría y quién del grupo saldría?'],
+      [3, '¿Qué es lo más cringe que has publicado o comentado en internet?'],
+    ],
+    reto: [
+      [1, 'Tararea una canción viral y que el grupo la adivine en 20 segundos.'],
+      [1, 'Pon la cara de un meme famoso y que el grupo adivine cuál es.'],
+      [1, 'Haz el sonido de un videojuego (moneda, salto, game over…) y que lo adivinen.'],
+      [1, 'Di la frase más famosa de una peli o serie con voz muy dramática.'],
+      [1, 'Haz el baile de victoria de un videojuego.'],
+      [2, 'Explícale un meme a {jugador} como si fueras catedrático/a de universidad.'],
+      [2, 'Imita seguidas las voces de 3 personajes de series o anime.'],
+      [2, 'Recrea con tu cuerpo un emoji que elija el grupo.'],
+      [2, 'Canta el opening de una serie o anime.'],
+      [2, 'Abre un sobre de cromos imaginario narrando cada carta que te sale.'],
+      [3, 'Cuenta el argumento de una peli famosa solo con sonidos; el grupo tiene que adivinarla.'],
+      [3, 'Narra tu mañana como si fuera un speedrun de videojuego.'],
+      [3, 'Inventa un meme nuevo con algo que haya pasado hoy en el grupo.'],
+      [3, 'Recrea un meme famoso con {jugador}.'],
+      [3, 'Interpreta el tráiler épico de una peli sobre tu última clase.'],
+    ],
+  },
+};
+
+// Lista plana con ids estables: salseo-verdad-1, retos-reto-12, ...
+export const CARDS = [];
+for (const [cat, kinds] of Object.entries(RAW)) {
+  for (const [kind, list] of Object.entries(kinds)) {
+    list.forEach(([diff, text], i) => CARDS.push({ id: `${cat}-${kind}-${i + 1}`, cat, kind, diff, text }));
+  }
+}
+
+export function kindsFor(categories) {
+  const s = new Set(CARDS.filter(c => categories.includes(c.cat)).map(c => c.kind));
+  return ['verdad', 'reto'].filter(k => s.has(k));
+}
+
+// Saca una carta que no haya salido ya; si se agotan, permite repetir
+export function drawCard(categories, kind, diff, used, otherNames) {
+  const pool = CARDS.filter(c => categories.includes(c.cat) && c.kind === kind);
+  const fresh = pool.filter(c => !used.includes(c.id));
+  const tries = [fresh.filter(c => c.diff === diff), fresh, pool.filter(c => c.diff === diff), pool];
+  const list = tries.find(l => l.length) || [];
+  if (!list.length) return null;
+  const card = list[Math.floor(Math.random() * list.length)];
+  const other = otherNames.length ? otherNames[Math.floor(Math.random() * otherNames.length)] : 'alguien del grupo';
+  return { ...card, text: card.text.replaceAll('{jugador}', other) };
+}
