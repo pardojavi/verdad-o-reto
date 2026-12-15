@@ -87,6 +87,7 @@ async function rpc(fn, args) {
 async function act(fn, args) {
   if (busy) return undefined;
   busy = true;
+  document.body.classList.add('busy');
   try {
     const d = await rpc(fn, { p_token: token, ...args });
     ping();
@@ -97,6 +98,7 @@ async function act(fn, args) {
     return undefined;
   } finally {
     busy = false;
+    document.body.classList.remove('busy');
   }
 }
 

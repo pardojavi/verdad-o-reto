@@ -201,3 +201,6 @@ button:disabled { opacity: .45; cursor: not-allowed; }
 @keyframes fall { to { transform: translateY(110vh) rotate(720deg); } }
 
 .footer { text-align: center; margin-top: 24px; }
+
+/* Mientras se envía una acción, los botones no responden */
+body.busy #app [data-action] { opacity: .55; pointer-events: none; }
